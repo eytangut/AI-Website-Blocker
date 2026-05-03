@@ -371,12 +371,12 @@ function appendAiMessage(text, type = '', isHtml = false) {
   const bubble = document.createElement('div');
   bubble.className = 'message-bubble';
   const p = document.createElement('p');
-  // isHtml is only ever true with hardcoded trusted extension HTML
   if (isHtml) {
+    // Only used with hardcoded trusted extension HTML (API key warning)
     p.innerHTML = text;
   } else {
-    // markdownToHtml pre-escapes then applies safe formatting tags only
-    p.innerHTML = markdownToHtml(text);
+    // Render markdown using safe DOM methods (no innerHTML for user/AI content)
+    renderMarkdownSafe(p, text);
   }
   bubble.appendChild(p);
 
@@ -385,6 +385,33 @@ function appendAiMessage(text, type = '', isHtml = false) {
   chatMessages.appendChild(el);
   scrollToBottom();
   return el;
+}
+
+/**
+ * Renders simple markdown (bold, italic, code, newlines) into a container
+ * using only safe DOM APIs — no innerHTML for dynamic content.
+ */
+function renderMarkdownSafe(container, text) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\n)/);
+  parts.forEach(part => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      container.appendChild(strong);
+    } else if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      const em = document.createElement('em');
+      em.textContent = part.slice(1, -1);
+      container.appendChild(em);
+    } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      const code = document.createElement('code');
+      code.textContent = part.slice(1, -1);
+      container.appendChild(code);
+    } else if (part === '\n') {
+      container.appendChild(document.createElement('br'));
+    } else if (part) {
+      container.appendChild(document.createTextNode(part));
+    }
+  });
 }
 
 function appendSystemNote(text) {
