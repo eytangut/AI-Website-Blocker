@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Session – AI Website Blocker</title>
+  <link rel="stylesheet" href="focus.css">
+</head>
+<body>
+  <div class="focus-page">
+    <header class="focus-header">
+      <a class="back-btn" href="#" id="backBtn">← Back</a>
+      <h1>🎯 Focus Sessions</h1>
+      <div></div>
+    </header>
+
+    <!-- Timer Card -->
+    <div class="timer-card" id="timerCard">
+      <div class="session-type-label" id="sessionTypeLabel">READY</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="session-progress-bar">
+        <div class="session-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="pomodoro-count" id="pomodoroCount">0 pomodoros completed today</div>
+
+      <div class="timer-controls" id="timerControls">
+        <button class="btn btn-accent btn-lg" id="startBtn">▶ Start Focus</button>
+        <button class="btn btn-secondary" id="stopBtn" style="display:none">■ Stop</button>
+        <button class="btn btn-secondary" id="skipBtn" style="display:none">⏭ Skip Break</button>
+      </div>
+    </div>
+
+    <!-- Session Type Tabs -->
+    <div class="type-info">
+      <div class="type-card work-card">
+        <div class="type-icon">💼</div>
+        <div class="type-name">Work</div>
+        <div class="type-duration" id="workDurInfo">25 min</div>
+        <div class="type-desc">Deep focus, strict blocking</div>
+      </div>
+      <div class="type-arrow">→</div>
+      <div class="type-card break-card">
+        <div class="type-icon">☕</div>
+        <div class="type-name">Break</div>
+        <div class="type-duration" id="breakDurInfo">5 min</div>
+        <div class="type-desc">Rest, lenient blocking</div>
+      </div>
+    </div>
+
+    <!-- Settings Quick Edit -->
+    <div class="quick-settings card">
+      <h2 class="card-title">⚙️ Session Settings</h2>
+      <div class="settings-row">
+        <div class="form-group">
+          <label>Work Duration (min)</label>
+          <input type="number" id="workDuration" min="5" max="120" value="25">
+        </div>
+        <div class="form-group">
+          <label>Break Duration (min)</label>
+          <input type="number" id="breakDuration" min="1" max="30" value="5">
+        </div>
+      </div>
+      <button class="btn btn-secondary" id="saveSettingsBtn">Save Settings</button>
+    </div>
+
+    <!-- Today's History -->
+    <div class="history-card card">
+      <h2 class="card-title">📈 Today's Sessions</h2>
+      <div id="sessionHistory" class="session-history">
+        <div class="empty-state">No sessions yet today</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="focus.js" type="module"></script>
+</body>
+</html>

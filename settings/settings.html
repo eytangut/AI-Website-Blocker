@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings – AI Website Blocker</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page-layout">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">AI Blocker</span>
+      </div>
+      <a class="nav-item active" data-section="general">⚙️ General</a>
+      <a class="nav-item" data-section="schedule">📅 Schedule</a>
+      <a class="nav-item" data-section="blocklist">🚫 Blocklist</a>
+      <a class="nav-item" data-section="focus">🎯 Focus</a>
+      <a class="nav-item" data-section="advanced">🔧 Advanced</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-header">
+        <h1 id="sectionTitle">General Settings</h1>
+        <div class="save-status" id="saveStatus"></div>
+      </div>
+
+      <!-- General Section -->
+      <section class="settings-section active" id="section-general">
+        <div class="card">
+          <h2 class="card-title">🤖 Gemini AI Configuration</h2>
+          <div class="form-group">
+            <label for="apiKey">Gemini API Key</label>
+            <div class="input-with-btn">
+              <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off">
+              <button class="btn btn-secondary" id="toggleApiKey" type="button">Show</button>
+            </div>
+            <div class="hint">Get your free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></div>
+          </div>
+          <div class="form-group">
+            <label for="modelInput">AI Model</label>
+            <input type="text" id="modelInput" placeholder="gemini-2.0-flash">
+            <div class="hint">Any Gemini API model name (e.g. gemini-2.0-flash, gemini-1.5-pro)</div>
+          </div>
+          <button class="btn btn-accent" id="testApiBtn">Test API Connection</button>
+          <div class="test-result" id="testResult"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🔒 Setup Mode</h2>
+          <div class="form-row">
+            <div class="form-info">
+              <div class="form-label">Setup Mode</div>
+              <div class="form-desc">When enabled, you can freely edit the blocklist. When disabled, only the AI can modify it through chat.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="setupMode">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setup-warning" id="setupWarning" style="display:none">
+            ⚠️ Setup mode is OFF. The blocklist is now read-only and can only be modified through AI chat.
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule Section -->
+      <section class="settings-section" id="section-schedule">
+        <div class="card">
+          <h2 class="card-title">📅 Work Schedule</h2>
+          <div class="form-desc" style="margin-bottom:16px">Define your work hours. Time-based blocking rules will use this schedule.</div>
+          <div class="form-row">
+            <div class="form-info">
+              <div class="form-label">Enable Work Schedule</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="scheduleEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="scheduleOptions" class="schedule-options" style="display:none">
+            <div class="form-group">
+              <label>Work Days</label>
+              <div class="day-picker" id="dayPicker">
+                <label class="day-btn"><input type="checkbox" value="1" name="day"> Mon</label>
+                <label class="day-btn"><input type="checkbox" value="2" name="day"> Tue</label>
+                <label class="day-btn"><input type="checkbox" value="3" name="day"> Wed</label>
+                <label class="day-btn"><input type="checkbox" value="4" name="day"> Thu</label>
+                <label class="day-btn"><input type="checkbox" value="5" name="day"> Fri</label>
+                <label class="day-btn"><input type="checkbox" value="6" name="day"> Sat</label>
+                <label class="day-btn"><input type="checkbox" value="7" name="day"> Sun</label>
+              </div>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-group flex-1">
+                <label for="startTime">Start Time</label>
+                <input type="time" id="startTime" value="09:00">
+              </div>
+              <div class="form-group flex-1">
+                <label for="endTime">End Time</label>
+                <input type="time" id="endTime" value="17:00">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blocklist Section -->
+      <section class="settings-section" id="section-blocklist">
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🚫 Blocked Sites</h2>
+            <button class="btn btn-accent btn-sm" id="addSiteBtn" style="display:none">+ Add Site</button>
+          </div>
+          <div id="setupLockedMsg" class="locked-msg" style="display:none">
+            🔒 Setup mode is OFF. Edit blocklist through AI chat or enable setup mode in General settings.
+          </div>
+
+          <!-- Add Site Form -->
+          <div id="addSiteForm" class="add-site-form" style="display:none">
+            <div class="form-row-inline">
+              <div class="form-group flex-2">
+                <label>Domain</label>
+                <input type="text" id="newDomain" placeholder="example.com">
+              </div>
+              <div class="form-group flex-1">
+                <label>Level</label>
+                <select id="newLevel">
+                  <option value="always_block">Always Block</option>
+                  <option value="time_based">Time-Based</option>
+                  <option value="ambiguous">Check-In</option>
+                  <option value="page_specific_block">Page-Specific</option>
+                  <option value="no_block">Never Block</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Reason (optional)</label>
+              <input type="text" id="newReason" placeholder="Why is this site blocked?">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" id="cancelAddSite">Cancel</button>
+              <button class="btn btn-accent" id="saveNewSite">Add Site</button>
+            </div>
+          </div>
+
+          <!-- Blocklist Table -->
+          <div class="table-wrapper">
+            <table class="blocklist-table" id="blocklistTable">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Level</th>
+                  <th>Reason</th>
+                  <th>Added</th>
+                  <th id="actionsHeader">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="blocklistBody">
+                <tr class="loading-row">
+                  <td colspan="5">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focus Section -->
+      <section class="settings-section" id="section-focus">
+        <div class="card">
+          <h2 class="card-title">🎯 Focus Session Settings</h2>
+          <div class="form-group">
+            <label for="workDuration">Work Session Duration (minutes)</label>
+            <input type="number" id="workDuration" min="5" max="120" value="25">
+          </div>
+          <div class="form-group">
+            <label for="breakDuration">Break Duration (minutes)</label>
+            <input type="number" id="breakDuration" min="1" max="30" value="5">
+          </div>
+        </div>
+      </section>
+
+      <!-- Advanced Section -->
+      <section class="settings-section" id="section-advanced">
+        <div class="card">
+          <h2 class="card-title">🚨 Emergency Override</h2>
+          <div class="form-group">
+            <label for="emergencyLimit">Daily Emergency Override Limit</label>
+            <input type="number" id="emergencyLimit" min="0" max="10" value="3">
+            <div class="hint">Number of emergency overrides allowed per day (0 to disable)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🗑️ Data Management</h2>
+          <div class="danger-zone">
+            <div>
+              <div class="form-label">Clear Chat History</div>
+              <div class="form-desc">Delete all AI conversation history</div>
+            </div>
+            <button class="btn btn-danger" id="clearHistoryBtn">Clear</button>
+          </div>
+          <div class="danger-zone">
+            <div>
+              <div class="form-label">Clear Statistics</div>
+              <div class="form-desc">Delete all block logs and focus session data</div>
+            </div>
+            <button class="btn btn-danger" id="clearStatsBtn">Clear</button>
+          </div>
+          <div class="danger-zone">
+            <div>
+              <div class="form-label">Reset All Data</div>
+              <div class="form-desc">Delete everything and start fresh</div>
+            </div>
+            <button class="btn btn-danger" id="resetAllBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Button -->
+      <div class="save-bar">
+        <button class="btn btn-accent btn-lg" id="saveBtn">Save Settings</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Site Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <h2>Edit Site Rule</h2>
+      <input type="hidden" id="editDomain">
+      <div class="form-group">
+        <label>Domain</label>
+        <input type="text" id="editDomainDisplay" disabled>
+      </div>
+      <div class="form-group">
+        <label>Blocking Level</label>
+        <select id="editLevel">
+          <option value="always_block">Always Block</option>
+          <option value="time_based">Time-Based</option>
+          <option value="ambiguous">Check-In (Ambiguous)</option>
+          <option value="page_specific_block">Page-Specific</option>
+          <option value="no_block">Never Block</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Reason</label>
+        <input type="text" id="editReason" placeholder="Why is this blocked?">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelEdit">Cancel</button>
+        <button class="btn btn-accent" id="saveEdit">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="settings.js" type="module"></script>
+</body>
+</html>

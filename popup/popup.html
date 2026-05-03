@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Website Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="popup-header">
+    <div class="header-icon">🛡️</div>
+    <div class="header-title">
+      <h1>AI Blocker</h1>
+      <span class="header-sub" id="statusIndicator">Loading...</span>
+    </div>
+    <button class="settings-btn" id="openSettings" title="Settings">⚙️</button>
+  </header>
+
+  <!-- Focus Session Card -->
+  <section class="card focus-card" id="focusCard">
+    <div class="card-label">FOCUS SESSION</div>
+    <div id="focusIdle" class="focus-idle">
+      <span class="idle-text">No active session</span>
+      <button class="btn btn-accent" id="startFocusBtn">Start Focus</button>
+    </div>
+    <div id="focusActive" class="focus-active" style="display:none">
+      <div class="focus-status">
+        <span class="focus-type-badge" id="focusTypeBadge">WORK</span>
+        <span class="focus-time" id="focusTimeRemaining">--:--</span>
+      </div>
+      <div class="focus-meta">
+        <span id="focusPomodoroCount">0 pomodoros today</span>
+      </div>
+      <button class="btn btn-small btn-secondary" id="stopFocusBtn">Stop</button>
+    </div>
+  </section>
+
+  <!-- Stats Summary -->
+  <section class="card stats-card">
+    <div class="card-label">TODAY</div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-value" id="todayBlocks">0</div>
+        <div class="stat-label">Blocks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="ruleCount">0</div>
+        <div class="stat-label">Rules</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="focusMinutes">0m</div>
+        <div class="stat-label">Focus</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blocklist Summary -->
+  <section class="card">
+    <div class="card-label">BLOCKLIST</div>
+    <div class="blocklist-summary" id="blocklistSummary">
+      <div class="summary-item">
+        <span class="dot dot-red"></span>
+        <span id="alwaysBlockCount">0</span> always block
+      </div>
+      <div class="summary-item">
+        <span class="dot dot-orange"></span>
+        <span id="timeBasedCount">0</span> time-based
+      </div>
+      <div class="summary-item">
+        <span class="dot dot-purple"></span>
+        <span id="ambiguousCount">0</span> check-in
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <nav class="quick-actions">
+    <a class="action-btn" id="openStats">
+      <span class="action-icon">📊</span>
+      <span>Stats</span>
+    </a>
+    <a class="action-btn" id="openFocus">
+      <span class="action-icon">🎯</span>
+      <span>Focus</span>
+    </a>
+    <a class="action-btn" id="openSettingsNav">
+      <span class="action-icon">⚙️</span>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

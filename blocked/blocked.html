@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked – AI Website Blocker</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="blocked-container" id="mainContainer">
+    <!-- Header -->
+    <div class="blocked-header" id="blockedHeader">
+      <div class="shield-icon" id="headerIcon">🛡️</div>
+      <h1 class="blocked-title" id="blockedTitle">SITE BLOCKED</h1>
+      <div class="blocked-domain" id="blockedDomain">Loading...</div>
+      <div class="level-badge" id="levelBadge"></div>
+      <div class="block-reason" id="blockReason"></div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-section">
+      <div class="chat-messages" id="chatMessages">
+        <div class="ai-welcome" id="welcomeMessage">
+          <div class="message ai-message">
+            <span class="message-icon">🤖</span>
+            <div class="message-bubble">
+              <p id="welcomeText">Connecting to AI assistant...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-area" id="chatInputArea">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            class="user-input"
+            placeholder="Explain why you need access..."
+            rows="2"
+            maxlength="500"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" title="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Emergency Override Button -->
+  <button class="emergency-btn" id="emergencyBtn" title="Emergency Override">
+    🚨 Emergency
+  </button>
+
+  <!-- Emergency Modal -->
+  <div class="modal-backdrop" id="emergencyModal">
+    <div class="modal-card">
+      <h2>🚨 Emergency Override</h2>
+      <p id="emergencyInfo">This uses one of your daily emergency overrides. The AI will evaluate your emergency and may grant up to 30 minutes of access.</p>
+      <div class="emergency-uses" id="emergencyUsesInfo"></div>
+      <div id="emergencyChatArea">
+        <textarea
+          id="emergencyReason"
+          class="user-input"
+          placeholder="Describe your emergency..."
+          rows="3"
+          maxlength="300"
+        ></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelEmergency">Cancel</button>
+        <button class="btn btn-danger" id="submitEmergency">Submit Emergency Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decision Result Banner -->
+  <div class="decision-banner" id="decisionBanner" style="display:none">
+    <span id="decisionIcon"></span>
+    <span id="decisionText"></span>
+  </div>
+
+  <script src="blocked.js" type="module"></script>
+</body>
+</html>

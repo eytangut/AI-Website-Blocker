@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics – AI Website Blocker</title>
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <div class="stats-page">
+    <header class="stats-header">
+      <a class="back-btn" href="#" id="backBtn">← Back</a>
+      <h1>📊 Statistics</h1>
+      <div class="header-actions">
+        <select id="timeRange" class="time-select">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">🚫</div>
+        <div class="summary-value" id="totalBlocks">0</div>
+        <div class="summary-label">Total Blocks</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🎯</div>
+        <div class="summary-value" id="focusHours">0h</div>
+        <div class="summary-label">Focus Time</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">✅</div>
+        <div class="summary-value" id="allowedCount">0</div>
+        <div class="summary-label">AI Allowed</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🍅</div>
+        <div class="summary-value" id="pomodoroTotal">0</div>
+        <div class="summary-label">Pomodoros</div>
+      </div>
+    </div>
+
+    <!-- Blocks Per Day Chart -->
+    <div class="card">
+      <h2 class="card-title">Blocks Per Day</h2>
+      <div class="chart-container">
+        <svg id="blocksChart" class="bar-chart" width="100%" height="200"></svg>
+      </div>
+    </div>
+
+    <!-- Two columns: Top Blocked + AI Decisions -->
+    <div class="two-col">
+      <!-- Top Blocked Domains -->
+      <div class="card">
+        <h2 class="card-title">Top Blocked Domains</h2>
+        <div id="topDomains" class="top-list">
+          <div class="empty-state">No data yet</div>
+        </div>
+      </div>
+
+      <!-- AI Decision Breakdown -->
+      <div class="card">
+        <h2 class="card-title">AI Decisions</h2>
+        <div class="decisions-container">
+          <svg id="decisionChart" class="donut-chart" width="120" height="120" viewBox="0 0 120 120"></svg>
+          <div id="decisionLegend" class="decision-legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productivity Report -->
+    <div class="card report-card">
+      <div class="report-header">
+        <h2 class="card-title">🤖 Productivity Report</h2>
+        <button class="btn btn-accent" id="generateReportBtn">Generate Report</button>
+      </div>
+      <div id="reportResult" class="report-result" style="display:none">
+        <div class="score-display">
+          <div class="score-circle">
+            <span class="score-value" id="scoreValue">--</span>
+            <span class="score-label">/100</span>
+          </div>
+          <div class="score-desc">Productivity Score</div>
+        </div>
+        <div class="report-summary" id="reportSummary"></div>
+        <div class="report-date" id="reportDate"></div>
+      </div>
+      <div id="reportLoading" style="display:none" class="report-loading">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        Analyzing your productivity data...
+      </div>
+    </div>
+  </div>
+
+  <script src="stats.js" type="module"></script>
+</body>
+</html>
