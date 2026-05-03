@@ -17,8 +17,7 @@ let setupMode = false;
 
 async function init() {
   [settings, blocklist] = await Promise.all([getSettings(), getBlocklist()]);
-  setupMode = settings.setupComplete === false ? true : !settings.setupComplete;
-  // setupComplete = false means setup mode is ON (can edit)
+  // setupComplete: false means setup mode is ON (user can freely edit)
   setupMode = !settings.setupComplete;
 
   loadSettingsIntoUI();

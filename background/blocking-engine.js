@@ -10,14 +10,15 @@ import {
 } from '../shared/constants.js';
 
 function domainToRegex(domain) {
-  // Escape dots in domain for regex
-  const escaped = domain.replace(/\./g, '\\.');
+  // Escape backslashes first, then dots for safe regex construction
+  const escaped = domain.replace(/\\/g, '\\\\').replace(/\./g, '\\.');
   return `^https?://([^/]*\\.)?${escaped}(/.*)?$`;
 }
 
 function pagePatternToRegex(pattern) {
-  // Convert glob-style pattern to regex
+  // Convert glob-style pattern to regex (escape backslashes and dots first)
   return pattern
+    .replace(/\\/g, '\\\\')
     .replace(/\./g, '\\.')
     .replace(/\*/g, '.*')
     .replace(/\?/g, '.');
@@ -125,8 +126,7 @@ export async function rebuildAllRules() {
 }
 
 export async function addTempAllowRule(domain, ruleId) {
-  const blockedUrl = chrome.runtime.getURL('/blocked/blocked.html');
-  const escaped = domain.replace(/\./g, '\\.');
+  const escaped = domain.replace(/\\/g, '\\\\').replace(/\./g, '\\.');
   const regex = `^https?://([^/]*\\.)?${escaped}(/.*)?$`;
 
   // Remove block rule for this domain temporarily by adding higher-priority allow rule

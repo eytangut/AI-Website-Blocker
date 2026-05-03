@@ -139,19 +139,41 @@ function renderTopDomains(blocks) {
   }
 
   const maxVal = sorted[0][1];
-  container.innerHTML = sorted.map(([domain, count], i) => {
+
+  container.innerHTML = '';
+  sorted.forEach(([domain, count], i) => {
     const pct = Math.max(5, (count / maxVal) * 100);
-    return `
-      <div class="top-item">
-        <div class="top-item-rank">${i + 1}</div>
-        <div class="top-item-name" title="${escapeHtml(domain)}">${escapeHtml(domain)}</div>
-        <div class="top-item-bar-wrap">
-          <div class="top-item-bar" style="width:${pct}%"></div>
-          <div class="top-item-count">${count}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
+
+    const item = document.createElement('div');
+    item.className = 'top-item';
+
+    const rank = document.createElement('div');
+    rank.className = 'top-item-rank';
+    rank.textContent = i + 1;
+
+    const name = document.createElement('div');
+    name.className = 'top-item-name';
+    name.title = domain;
+    name.textContent = domain;
+
+    const barWrap = document.createElement('div');
+    barWrap.className = 'top-item-bar-wrap';
+
+    const bar = document.createElement('div');
+    bar.className = 'top-item-bar';
+    bar.style.width = `${pct}%`;
+
+    const countEl = document.createElement('div');
+    countEl.className = 'top-item-count';
+    countEl.textContent = count;
+
+    barWrap.appendChild(bar);
+    barWrap.appendChild(countEl);
+    item.appendChild(rank);
+    item.appendChild(name);
+    item.appendChild(barWrap);
+    container.appendChild(item);
+  });
 }
 
 // ── Decision Donut Chart ─────────────────────────────────────────────────────
@@ -332,7 +354,8 @@ function escapeHtml(text) {
   return String(text)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 init().catch(console.error);

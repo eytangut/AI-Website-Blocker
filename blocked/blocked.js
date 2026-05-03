@@ -5,8 +5,10 @@ import { getTodayString, getDomainFromUrl } from '../shared/storage.js';
 // ── State ────────────────────────────────────────────────────────────────────
 
 const urlParams = new URLSearchParams(window.location.search);
-const blockedUrl = urlParams.get('url') || '';
-const domain = getDomainFromUrl(blockedUrl);
+const rawUrl = urlParams.get('url') || '';
+// Validate the URL is http/https before using it for redirects
+const blockedUrl = isSafeUrl(rawUrl) ? rawUrl : '';
+const domain = getDomainFromUrl(blockedUrl || rawUrl);
 const today = getTodayString();
 
 let context = null;
@@ -263,7 +265,7 @@ async function handleDecision(args) {
         durationMinutes: mins
       });
       setTimeout(() => {
-        window.location.href = blockedUrl;
+        if (blockedUrl) window.location.href = blockedUrl;
       }, 1500);
       break;
     }
@@ -278,7 +280,7 @@ async function handleDecision(args) {
       });
       if (new_level === 'no_block') {
         setTimeout(() => {
-          window.location.href = blockedUrl;
+          if (blockedUrl) window.location.href = blockedUrl;
         }, 1500);
       }
       break;
@@ -340,10 +342,19 @@ async function handleEmergencySubmit() {
 function appendUserMessage(text) {
   const el = document.createElement('div');
   el.className = 'message user-message';
-  el.innerHTML = `
-    <span class="message-icon">👤</span>
-    <div class="message-bubble"><p>${escapeHtml(text)}</p></div>
-  `;
+
+  const icon = document.createElement('span');
+  icon.className = 'message-icon';
+  icon.textContent = '👤';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'message-bubble';
+  const p = document.createElement('p');
+  p.textContent = text;
+  bubble.appendChild(p);
+
+  el.appendChild(icon);
+  el.appendChild(bubble);
   chatMessages.appendChild(el);
   scrollToBottom();
   return el;
@@ -352,11 +363,25 @@ function appendUserMessage(text) {
 function appendAiMessage(text, type = '', isHtml = false) {
   const el = document.createElement('div');
   el.className = `message ai-message${type ? ` decision-${type}` : ''}`;
-  const content = isHtml ? text : markdownToHtml(text);
-  el.innerHTML = `
-    <span class="message-icon">🤖</span>
-    <div class="message-bubble"><p>${content}</p></div>
-  `;
+
+  const icon = document.createElement('span');
+  icon.className = 'message-icon';
+  icon.textContent = '🤖';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'message-bubble';
+  const p = document.createElement('p');
+  // isHtml is only ever true with hardcoded trusted extension HTML
+  if (isHtml) {
+    p.innerHTML = text;
+  } else {
+    // markdownToHtml pre-escapes then applies safe formatting tags only
+    p.innerHTML = markdownToHtml(text);
+  }
+  bubble.appendChild(p);
+
+  el.appendChild(icon);
+  el.appendChild(bubble);
   chatMessages.appendChild(el);
   scrollToBottom();
   return el;
@@ -436,8 +461,16 @@ function markdownToHtml(text) {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`(.+?)`/g, '<code>$1</code>')
-    .replace(/<br>/g, '<br>');
+    .replace(/`(.+?)`/g, '<code>$1</code>');
+}
+
+function isSafeUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
 function sendMessage(msg) {
